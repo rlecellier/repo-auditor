@@ -1,0 +1,68 @@
+name: Audit
+
+# Prototype 1: fetch a public repo at a pinned commit and scan it for secrets.
+# No secret of ours is used. The target's code is never executed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo_url:
+        description: "Public repo, https://github.com/<owner>/<repo>"
+        required: true
+        type: string
+      ref:
+        description: "Branch, tag or commit to audit"
+        required: false
+        default: "HEAD"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Our own scripts. The target is never checked out with actions/checkout.
+      - name: Get audit scripts
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Fetch target without executing it
+        env:
+          REPO_URL: ${{ inputs.repo_url }}
+          REF: ${{ inputs.ref }}
+        run: bash scripts/fetch-target.sh "$REPO_URL" "$REF" work
+
+      # Scanner runs in a container with no network, target mounted read-only.
+      # Flags follow the Gitleaks CLI that Betterleaks claims to keep: to verify on first run.
+      - name: Scan for secrets (Betterleaks)
+        run: |
+          docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            -v "$PWD/work/target:/repo:ro" \
+            -v "$PWD/work/out:/out" \
+            ghcr.io/betterleaks/betterleaks:v2 \
+            fs /repo --report-format json --report-path /out/secrets.json --exit-code 0
+
+      - name: Build verdict
+        run: bash scripts/make-verdict.sh work
+
+      - name: Summary
+        run: |
+          {
+            echo "## Audit result"
+            echo '```json'
+            cat work/out/verdict.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "VERDICT_JSON: $(jq -c . work/out/verdict.json)"
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-${{ github.run_id }}
+          path: work/out/
+          if-no-files-found: error
