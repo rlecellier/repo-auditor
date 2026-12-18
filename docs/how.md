@@ -1,6 +1,6 @@
 # Comment le faire
 
-> Statut : conception, avec un premier prototype écrit mais pas encore exécuté sur GitHub Actions. Les extraits sont des esquisses à valider. Le choix des outils s'appuie sur [docs/research/landscape.md](research/landscape.md).
+> Statut : conception, avec un premier prototype qui tourne de bout en bout sur GitHub Actions (récupération sans exécution, scan des secrets, verdict partiel). Le reste est à valider ; les extraits de la revue Claude sont des esquisses. Le choix des outils s'appuie sur [docs/research/landscape.md](research/landscape.md).
 
 ## Architecture
 
@@ -53,7 +53,7 @@ Chaque scanner tourne dans un conteneur avec `--network none`, la cible montée 
 
 | Outil | Rôle | Statut |
 | --- | --- | --- |
-| Betterleaks (repli : Gitleaks) | secrets en clair | écrit dans le workflow, flags à vérifier au premier run |
+| Betterleaks (repli : Gitleaks) | secrets en clair | en place et exécuté (Betterleaks 2.0.3), sans réseau, rapports masqués avec `--redact` ; détection pas encore testée sur un dépôt piégé |
 | Skill Doctor, SkillSpector (`--no-llm`) | injection dans les skills et fichiers d'instructions | à venir, à comparer sur les dépôts piégés |
 | Opengrep et nos règles | scripts d'installation, `curl \| sh`, code obfusqué, appels réseau | à venir, règles à écrire |
 | OSV-Scanner | dépendances avec vulnérabilités connues | à venir |
@@ -134,8 +134,8 @@ Règle à donner à l'agent (par exemple dans un `CLAUDE.md`) :
 
 ## 9. Étapes prévues
 
-1. Prototype 1 : récupération sans exécution et scan des secrets. **Écrit, scripts testés en local, workflow pas encore exécuté.**
-2. Premier run sur GitHub Actions avec un dépôt connu, pour vérifier les flags de Betterleaks.
+1. Prototype 1 : récupération sans exécution et scan des secrets. **Fait : le workflow tourne de bout en bout sur ce dépôt.**
+2. Vérifier que Betterleaks détecte bien un faux secret, sur un dépôt public piégé.
 3. Jeu de dépôts de test publics : un sain, un avec faux secret, un avec `curl | sh`, un skill piégé. Il sert à comparer les scanners.
 4. Ajout de Skill Doctor, SkillSpector, Opengrep et OSV-Scanner.
 5. Ajout de la revue Claude en lecture seule, et test du token d'abonnement.
