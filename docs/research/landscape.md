@@ -77,7 +77,7 @@ Need: known vulnerabilities and suspicious package names among declared dependen
 
 | Tool | What it does | Fit for us | Maintenance | License | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| [OSV-Scanner](https://github.com/google/osv-scanner) | Finds vulnerable dependencies from lockfiles and manifests | `osv-scanner scan source -r <dir>`; many ecosystems ([docs](https://google.github.io/osv-scanner/usage/)) | v2.7.1 on 9 Nov (year not shown; page copy of 2026-12-16) | unverified (Apache-2.0 expected) | use |
+| [OSV-Scanner](https://github.com/google/osv-scanner) | Finds vulnerable dependencies from lockfiles and manifests | `osv-scanner scan source -r <dir>`; many ecosystems ([docs](https://google.github.io/osv-scanner/usage/)) | v2.7.1 on 9 Nov (year not shown; page copy of 2026-12-16) | unverified (Apache-2.0 expected) | use: covers the "known vulnerabilities" scope item from manifests and lockfiles, without installing anything |
 | [GuardDog](https://github.com/DataDog/guarddog) | Heuristics for malicious PyPI, npm, Go, RubyGems packages and some GitHub Actions | Can verify a lockfile; typosquatting and metadata checks; 3.0 article dated 2026-06-26 ([Datadog](https://securitylabs.datadoghq.com/articles/guarddog-3-0-release/)) | Active; maintainers report past flaws where a crafted package could read or write files, so run it isolated | unverified | maybe: add after the first prototype |
 | [OpenSSF Scorecard](https://scorecard.dev/) | 18 checks on a repo's security practices | Measures practices, not code quality ([NHI Mgmt Group](https://nhimg.org/openssf-scorecard-guide)); cheap extra signal | Not checked | unverified | maybe: later, as a hint only |
 
@@ -96,7 +96,7 @@ Gap: none. Low priority because we never run the target's workflows.
 | Item | Finding | Verdict |
 | --- | --- | --- |
 | [claude-code-action](https://code.claude.com/docs/en/github-actions) | `CLAUDE_CODE_OAUTH_TOKEN` is supported on Pro, Max, Ultra, Team and Enterprise; token comes from `claude setup-token`; runs then use the subscription, not API billing | use |
-| Token sharing | The token is tied to the person who generated it; docs advise an API key for shared secrets | fine for personal use |
+| Token sharing | The token is tied to the person who generated it; docs advise an API key for shared secrets (source: unverified) | use: personal use only, matches the non-goal in what.md |
 | Reliability | A reported issue says the action failed with an OAuth token after a Pro to Max upgrade ([issue 1281](https://github.com/anthropics/claude-code-action/issues/1281)); status unverified | risk: test early |
 | Structured verdict | The Agent SDK returns validated JSON via `output_format` with a JSON schema ([docs](https://code.claude.com/docs/en/agent-sdk/structured-outputs)); whether `claude-code-action` exposes it as a step output is unverified | open question |
 | Quota | Official docs only say runs use the subscription; a third-party article claims a separate monthly Agent SDK credit ([DEV](https://dev.to/shan_kulkarni/stop-paying-twice-for-claude-use-your-subscription-like-an-api-1nd8)), unverified | open question |

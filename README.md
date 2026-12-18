@@ -2,7 +2,7 @@
 
 Auditer un dépôt GitHub public **avant** de l'utiliser comme skill, outil ou dépendance d'un agent, dans un environnement jetable.
 
-> **Statut : conception.** Ce dépôt décrit l'intention et l'approche. Le workflow n'est pas encore implémenté ni testé.
+> **Statut : prototype.** Le workflow tourne de bout en bout pour la récupération sans exécution et le scan des secrets, avec un verdict partiel. Les autres scanners et la revue par Claude restent à faire.
 
 ## En une phrase
 
@@ -28,7 +28,9 @@ Un agent (par exemple Claude Code) a besoin d'un dépôt public. Au lieu de le c
 | --- | --- |
 | [docs/why.md](docs/why.md) | Pourquoi ce dépôt existe : le problème et les raisons des choix |
 | [docs/what.md](docs/what.md) | Ce que l'on veut réaliser : périmètre, entrées, sorties, non-objectifs |
-| [docs/how.md](docs/how.md) | Comment le faire : architecture, workflow, authentification, mesures de sécurité |
+| [docs/how.md](docs/how.md) | Comment le faire : idées de départ et questions ouvertes |
+| [docs/architecture.md](docs/architecture.md) | Architecture : workflow, authentification, verdict, mesures de sécurité |
+| [docs/research/landscape.md](docs/research/landscape.md) | Panorama des outils et décision pour la v1 |
 
 ## Prérequis prévus
 

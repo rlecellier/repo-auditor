@@ -3,7 +3,7 @@
 #
 # Usage: make-verdict.sh [work_dir]
 #
-# Prototype rules (see docs/how.md):
+# Prototype rules (see docs/architecture.md):
 # - verdict is "a-verifier" when any scanner reports a finding, "ok" otherwise;
 # - "complete" stays false until every planned scanner exists: an "ok" with
 #   complete=false means "nothing found by the scanners that ran", not "safe".

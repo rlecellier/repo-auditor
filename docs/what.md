@@ -29,7 +29,11 @@ Le workflow résout `ref` en SHA complet et travaille uniquement sur ce SHA.
 - **Un rapport lisible** : constats, gravité, fichiers concernés, et ce qui n'a pas pu être vérifié.
 - **Les résultats bruts des scanners**, en artefacts du run.
 
+L'agent lit le verdict et le SHA dans `verdict.json`, artefact du run (ou dans la ligne `VERDICT_JSON` du journal). Le rapport lisible est aussi un artefact du run : l'agent le lit, et le transmet à l'humain quand il s'arrête et signale le problème.
+
 ## Ce que l'audit doit chercher
+
+Première version : tout ce qui suit, sur des dépôts publics github.com (voir les non-objectifs pour ce qui en est exclu).
 
 - Secrets en clair et fichiers sensibles.
 - Scripts d'installation ou de build qui téléchargent et exécutent du code (`curl | sh`, hooks `postinstall`, etc.).
