@@ -17,7 +17,11 @@ OUT="$WORK/out"
 
 # Number of findings. A list counts its items, null counts as zero. Any other shape
 # is an error: an unknown report format must never be read as "no findings".
-SECRETS="$(jq 'if type == "array" then length elif . == null then 0 else error("unexpected report shape") end' "$OUT/secrets.json")"
+SECRETS="$(jq 'if type == "array" then length elif . == null then 0 else error("unexpected report shape") end' "$OUT/secrets.json")" || {
+  echo "unexpected report shape; start of the file:" >&2
+  head -c 300 "$OUT/secrets.json" >&2
+  exit 5
+}
 
 if [ "$SECRETS" -gt 0 ]; then VERDICT="a-verifier"; else VERDICT="ok"; fi
 
