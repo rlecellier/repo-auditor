@@ -1,35 +1,31 @@
-# What we want to build
+# What <project name> must do
 
 ## Goal
 
-<One sentence.>
+<One sentence: what the user wants now.>
 
 ## Main use case
 
-1. <Trigger>
-2. <Step>
-3. <Result>
+<Steps from trigger to result, only as far as the pitch tells them. "To confirm (not in the pitch)" otherwise.>
 
 ## Inputs
 
-| Input | Description |
-| --- | --- |
-| <name> | <type, meaning, constraints> |
+<What goes in, as the user said it, with its form if given. "To confirm (not in the pitch)" otherwise.>
 
 ## Outputs
 
-| Output | Description |
-| --- | --- |
-| <name> | <form, meaning> |
+<What comes out, as the user said it, with its form if given. "To confirm (not in the pitch)" otherwise.>
 
 ## Scope
 
-- <Capability, testable>
+First version: <what the user said the first version includes, or "To confirm (not in the pitch)">
+
+- <Capability the user stated, or clearly implied (To confirm)>
 
 ## Non-goals
 
-- <Thing someone could reasonably expect but we do not do>
+<What the user puts outside the project. "To confirm (not in the pitch)" otherwise.>
 
 ## Success criteria
 
-- <Observable, checkable by a third person>
+<Only those the user stated. "To confirm (not in the pitch)" otherwise.>

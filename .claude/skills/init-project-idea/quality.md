@@ -1,47 +1,44 @@
 # Quality criteria
 
-A file passes only if every criterion for it is met.
+These criteria check the **capture** of the pitch, not a design. A file passes only if every criterion for it is met.
 
 ## Every file
 
-- Self-contained: a reader who has not seen the conversation understands it.
-- States its status (idea, designed, tested) when that matters.
-- No filler, no marketing tone, no unexplained jargon.
-- Statements that are guesses are marked `To confirm`; external claims not verified are marked `unverified`.
-- Consistent with the other two files (same names, same scope, no contradictions).
+- Self-contained: a reader who has not heard the pitch understands it.
+- Readable: dictation errors and repetitions fixed; sentences complete.
+- Everything not in the pitch is marked: `To confirm (not in the pitch)` for a gap, `To confirm` for an implicit point made explicit or a guess, `unverified` for an external claim or a named tool or concept.
+- Nothing added: no component, diagram, step, tool, library, security measure, secret storage, test plan or next step the user did not give.
+- Consistent with the other files: same project name, same scope, no contradiction.
 
 ## README.md
 
-- A newcomer understands in under a minute what the project is, its status and its limits.
-- States the **status** honestly (idea, design or prototype) and what exists today.
+- Says in a few lines what the project is, for whom, and its status (`idea` when written by this skill).
 - Links to `docs/why.md`, `docs/what.md` and `docs/how.md`.
-- Does not repeat the docs: summary only.
-- Lists what the project is **not** or does not guarantee.
+- Summary only; no content that is not in the docs.
 
 ## why.md
 
-- Describes a **concrete problem**, with who suffers from it and when, not a generic ambition.
-- Explains **why existing practice is not enough**.
-- Records **rejected alternatives** and the reason for each. A decision without its alternatives is incomplete.
-- States the **accepted limits**: what the project will not solve and what residual risk remains.
-- Contains no solution details (those belong in `how.md`).
+- States the problem in the user's terms: who has it and when, or `To confirm (not in the pitch)`.
+- Current practice, alternatives and accepted limits appear only as the user gave them; otherwise `To confirm (not in the pitch)`.
+- Long-term vision and ideas dropped in the pitch are each in their own section, apart from the project's scope.
+- Open questions include every vague point and every doubt the user expressed.
 
 ## what.md
 
-- One-sentence **goal**.
-- A **main use case** told as a sequence of steps, from trigger to result.
-- **Inputs and outputs** are named and typed (what goes in, what comes out, in what form).
-- **Scope** is a list of capabilities, each testable.
-- **Non-goals** are explicit and not trivial (things someone could reasonably expect).
-- **Success criteria** are observable: a third person could check them with a test or a demo.
-- Contains no implementation choices unless they are constraints.
+- One-sentence goal: what the user wants now, not the long-term vision.
+- Main use case, inputs, outputs, non-goals and success criteria appear only as far as the pitch tells them; otherwise `To confirm (not in the pitch)`.
+- Scope lists only capabilities the user stated, or clearly implied (marked `To confirm`).
+- Scope says what the first version includes, as the user said it, or `First version: To confirm (not in the pitch)`.
+- What the user puts outside the project is in *Non-goals*.
 
 ## how.md
 
-- Gives an **architecture** that can be drawn: components and how they talk.
-- Each step names the **tool, input and output**, not only the intention.
-- Covers **authentication and secrets**, and **security measures** when the project handles untrusted data or credentials.
-- Separates what is **decided** from what is an **open question**. Open questions are listed, not hidden.
-- Ends with **ordered next steps**, smallest useful step first.
-- Marks itself **untested** until something has run.
-- Code or config snippets are sketches and say so.
+- The user's build ideas, faithfully restated, and nothing else.
+- Ideas and open questions are in separate sections.
+- If the user gave no idea, the file says so in one line.
+
+## project.yaml
+
+- Exactly three keys: `name`, `status`, `created`.
+- `name` is short, kebab-case, and the same name as in the README (`To confirm` in the README if guessed).
+- `status` is one of `idea`, `researched`, `designed`. `created` is a date (YYYY-MM-DD).

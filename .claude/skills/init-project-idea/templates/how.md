@@ -1,40 +1,13 @@
-# How to build it
+# How to build <project name>
 
-> Status: <idea | designed | partly tested>. Snippets are sketches.
+> Status: idea. Only the build ideas given in the pitch; nothing designed yet. The architecture comes later, in `docs/architecture.md`.
 
-## Architecture
+## Ideas from the pitch
 
-<Diagram or list: components and how they talk.>
-
-## Steps
-
-### 1. <Step name>
-
-- Tool: <tool or component>
-- Input: <what it receives>
-- Output: <what it produces>
-- Notes: <constraints, decisions>
-
-## Authentication and secrets
-
-<What credentials exist, where they live, who can read them.>
-
-## Security measures
-
-<Only if the project handles untrusted data or credentials. Threat, then measure.>
-
-## Decided
-
-- <Decision and reason>
+- <Idea, faithfully restated>
 
 ## Open questions
 
-- <Question, and how we will find the answer>
+- <Doubt or gap the user expressed about how to build it>
 
-## Next steps
-
-1. <Smallest useful step>
-
-## References
-
-- <Link>
+<If the user gave no idea, the body is one line: "No build idea given in the pitch.", followed by the open questions if any.>

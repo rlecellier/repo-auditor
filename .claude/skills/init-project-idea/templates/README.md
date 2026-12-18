@@ -1,31 +1,17 @@
 # <project name>
 
-<One sentence: what it does and for whom.>
+<One sentence: what it does and for whom, as the user said it.>
 
-> **Status: <idea | design | prototype>.** <One line on what exists today.>
+> **Status: idea.** Only the intent is recorded; nothing is designed or built yet.
 
 ## In short
 
-<Three to six lines: the problem, the approach, the result.>
-
-## Principle
-
-1. <Step>
-2. <Step>
-3. <Step>
-
-## What this is not
-
-- <Clear non-promise or limit>
+<Three to five lines from the docs: the problem, what the user wants to build.>
 
 ## Documentation
 
 | Document | Content |
 | --- | --- |
-| [docs/why.md](docs/why.md) | <why the project exists> |
-| [docs/what.md](docs/what.md) | <what we intend to build> |
-| [docs/how.md](docs/how.md) | <how we intend to build it> |
-
-## Known limits
-
-- <Limit>
+| [docs/why.md](docs/why.md) | Why the project exists |
+| [docs/what.md](docs/what.md) | What we intend to build |
+| [docs/how.md](docs/how.md) | The build ideas given so far |
