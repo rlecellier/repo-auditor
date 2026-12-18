@@ -1,7 +1,7 @@
 # Landscape: <project name>
 
 - Date: <YYYY-MM-DD>
-- Based on: `docs/why.md`, `docs/what.md`, `docs/how.md`
+- Based on: `<base>/why.md`, `<base>/what.md`, `<base>/how.md` (for a feature, also the project's `docs/why.md`, `what.md`, `how.md` as constraints)
 
 ## Decision for v1
 
