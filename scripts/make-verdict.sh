@@ -15,8 +15,9 @@ OUT="$WORK/out"
 [ -f "$OUT/meta.json" ] || { echo "missing meta.json" >&2; exit 2; }
 [ -f "$OUT/secrets.json" ] || { echo "missing secrets.json (scanner did not run)" >&2; exit 2; }
 
-# Number of findings; an empty or null report counts as zero.
-SECRETS="$(jq 'if type == "array" then length else 0 end' "$OUT/secrets.json")"
+# Number of findings. A list counts its items, null counts as zero. Any other shape
+# is an error: an unknown report format must never be read as "no findings".
+SECRETS="$(jq 'if type == "array" then length elif . == null then 0 else error("unexpected report shape") end' "$OUT/secrets.json")"
 
 if [ "$SECRETS" -gt 0 ]; then VERDICT="a-verifier"; else VERDICT="ok"; fi
 

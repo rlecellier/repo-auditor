@@ -37,7 +37,8 @@ jobs:
         run: bash scripts/fetch-target.sh "$REPO_URL" "$REF" work
 
       # Scanner runs in a container with no network, target mounted read-only.
-      # Flags follow the Gitleaks CLI that Betterleaks claims to keep: to verify on first run.
+      # Flags checked against the tool's own --help (first run): -o for the report,
+      # --redact so reports never contain the secrets, validation is off by default.
       - name: Scan for secrets (Betterleaks)
         run: |
           docker run --rm --network none \
@@ -45,7 +46,7 @@ jobs:
             -v "$PWD/work/target:/repo:ro" \
             -v "$PWD/work/out:/out" \
             ghcr.io/betterleaks/betterleaks:v2 \
-            fs /repo --report-format json --report-path /out/secrets.json --exit-code 0
+            fs /repo -o /out/secrets.json --redact --no-banner --exit-code 0
 
       - name: Build verdict
         run: bash scripts/make-verdict.sh work
